@@ -1,0 +1,72 @@
+# ============================================================
+# AI Bridge Server - Configuration Example
+# ============================================================
+# Copy this file to config.toml and fill in your credentials:
+#   cp config.example.toml config.toml
+#
+# IMPORTANT: config.toml is gitignored and will NOT be
+# pushed to GitHub. Keep your keys safe!
+# ============================================================
+
+[server]
+# Host: use "0.0.0.0" to accept LAN connections
+# Use "127.0.0.1" for local-only access
+host = "0.0.0.0"
+port = 8390
+
+# Keep LOW for weak machines (i3 + 4GB RAM)
+max_concurrent_requests = 4
+
+# Timeout for AI API requests (seconds)
+request_timeout_secs = 120
+
+# ============================================================
+# OpenAI (GPT) Configuration
+# ============================================================
+[openai]
+enabled = false
+api_key = "sk-YOUR_OPENAI_API_KEY_HERE"
+model = "gpt-4o"
+base_url = "https://api.openai.com/v1"
+max_tokens = 4096
+temperature = 0.7
+
+# ============================================================
+# Anthropic (Claude) Configuration
+# ============================================================
+[claude]
+enabled = true
+api_key = "sk-ant-YOUR_CLAUDE_API_KEY_HERE"
+model = "claude-sonnet-4-20250514"
+base_url = "https://api.anthropic.com/v1"
+max_tokens = 4096
+temperature = 0.7
+
+# ============================================================
+# System Configuration
+# ============================================================
+[system]
+# IPs allowed to connect to the bridge
+# Use your local network range
+allowed_ips = ["127.0.0.1", "192.168.0.0/24"]
+
+# Log level: trace, debug, info, warn, error
+log_level = "info"
+
+# Path to store conversation history (optional)
+history_path = "./history"
+
+# Max conversation entries to keep in memory
+max_history_entries = 100
+
+# ============================================================
+# Security Configuration
+# ============================================================
+[security]
+# Shared secret between your machines
+# Generate one with: openssl rand -hex 32
+bridge_api_key = "CHANGE_THIS_TO_A_RANDOM_STRING"
+
+# Admin password for sudo commands on main machine
+# Leave empty/null if not needed yet
+# admin_password = "your_sudo_password"
